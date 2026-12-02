@@ -357,7 +357,34 @@
       }
       .resource-tools input:focus, .resource-tools select:focus { outline: 3px solid rgba(26,95,193,0.18); border-color: var(--blue); }
       .resource-count { min-height: 24px; margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
-      .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+      .resource-grid { display: grid; gap: 24px; }
+      .resource-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 16px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: white;
+        box-shadow: 0 8px 20px rgba(11,31,64,0.04);
+      }
+      .resource-group[hidden] { display: none; }
+      .resource-section-title {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0;
+        padding: 16px 18px;
+        border: 0;
+        border-radius: 14px;
+        color: var(--navy);
+      }
+      .resource-section-title[data-subject="maths"] { background: linear-gradient(135deg, #eaf3ff, #f8fbff); border-left: 5px solid var(--blue); }
+      .resource-section-title[data-subject="science"] { background: linear-gradient(135deg, #fff0e7, #fffaf6); border-left: 5px solid var(--orange); }
+      .resource-section-title h3 { margin: 0; font-size: 1.15rem; }
+      .resource-section-title span { color: var(--muted); font-size: 0.82rem; font-weight: 800; }
       .resource-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: white; }
       .resource-card[hidden] { display: none; }
       .resource-card h3 { margin: 12px 0 6px; color: var(--navy); }
@@ -588,7 +615,8 @@
           width: 100%; margin-top: 12px; min-width: 0; padding: 14px 16px;
         }
         .statgrid, .trust-grid, .feature-grid, .course-grid, .row2, .outcome-grid, .process-grid, .support-grid { grid-template-columns: 1fr; }
-          .resource-tools, .resource-grid { grid-template-columns: 1fr; }
+          .resource-tools, .resource-grid, .resource-group { grid-template-columns: 1fr; }
+          .resource-group { padding: 14px; }
           .resource-actions { display: grid; }
         .hero { padding-top: 36px; }
         .hero-grid { gap: 22px; }
@@ -954,38 +982,13 @@
               </label>
             </div>
 
-            <p class="resource-count" id="resourceCount" aria-live="polite">Showing 18 resources</p>
+            <p class="resource-count" id="resourceCount" aria-live="polite">Showing 28 resources</p>
             <div class="resource-grid" id="resourceGrid">
-              <article class="resource-card" data-class="class-9" data-subject="maths">
-                <div class="resource-topline"><span class="tag">Class 9</span><span class="tag">Maths</span></div>
-                <h3>Class 9 Maths Notes</h3>
-                <p>Revision sheets for number systems, algebra, coordinate geometry, and triangles.</p>
-                <ul class="resource-topics"><li>Number systems</li><li>Polynomials</li><li>Linear equations</li><li>Geometry</li></ul>
-                <div class="resource-actions">
-                  <a class="btn light" href="notes/class-9-maths.txt" target="_blank" rel="noopener noreferrer">Preview</a>
-                  <a class="btn blue" href="notes/class-9-maths.txt" download>Download notes</a>
-                </div>
-              </article>
-              <article class="resource-card" data-class="class-9" data-subject="science">
-                <div class="resource-topline"><span class="tag">Class 9</span><span class="tag">Science</span></div>
-                <h3>Class 9 Science Notes</h3>
-                <p>Review matter, atoms, cells, motion, force, work, and sound.</p>
-                <ul class="resource-topics"><li>Matter</li><li>Atoms and cells</li><li>Motion and force</li><li>Sound</li></ul>
-                <div class="resource-actions">
-                  <a class="btn light" href="notes/class-9-science.txt" target="_blank" rel="noopener noreferrer">Preview</a>
-                  <a class="btn blue" href="notes/class-9-science.txt" download>Download notes</a>
-                </div>
-              </article>
-              <article class="resource-card" data-class="class-10" data-subject="science">
-                <div class="resource-topline"><span class="tag">Class 10</span><span class="tag">Science</span></div>
-                <h3>Class 10 Science Notes</h3>
-                <p>Study key ideas in reactions, life processes, light, electricity, and magnetism.</p>
-                <ul class="resource-topics"><li>Chemical reactions</li><li>Life processes</li><li>Light</li><li>Electricity</li></ul>
-                <div class="resource-actions">
-                  <a class="btn light" href="notes/class-10-science.txt" target="_blank" rel="noopener noreferrer">Preview</a>
-                  <a class="btn blue" href="notes/class-10-science.txt" download>Download notes</a>
-                </div>
-              </article>
+              <div class="resource-group" data-class="class-10" data-subject="maths">
+              <div class="resource-section-title" data-class="class-10" data-subject="maths">
+                <h3>Class 10 Maths - Chapter-wise Notes</h3>
+                <span>15 Chapters</span>
+              </div>
               <article class="resource-card chapter-card" data-class="class-10" data-subject="maths">
                 <div class="chapter-number">PDF 01</div>
                 <div>
@@ -1136,6 +1139,143 @@
                   </div>
                 </div>
               </article>
+              </div>
+              <div class="resource-group" data-class="class-10" data-subject="science">
+              <div class="resource-section-title" data-class="class-10" data-subject="science">
+                <h3>Class 10 Science - Chapter-wise Notes</h3>
+                <span>13 Chapters</span>
+              </div>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 01</div>
+                <div>
+                  <h3>Chemical Reactions and Equations</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/01-Chemical-Reactions-and-Equations.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/01-Chemical-Reactions-and-Equations.pdf" download="Class-10-Science-Chapter-01-Chemical-Reactions-and-Equations.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 02</div>
+                <div>
+                  <h3>Acids, Bases and Salts</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/02-Acids-Bases-and-Salts.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/02-Acids-Bases-and-Salts.pdf" download="Class-10-Science-Chapter-02-Acids-Bases-and-Salts.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 03</div>
+                <div>
+                  <h3>Metals and Non-Metals</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/03-Metals-and-Non-Metals.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/03-Metals-and-Non-Metals.pdf" download="Class-10-Science-Chapter-03-Metals-and-Non-Metals.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 04</div>
+                <div>
+                  <h3>Carbon and Its Compounds</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/04-Carbon-and-Its-Compounds.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/04-Carbon-and-Its-Compounds.pdf" download="Class-10-Science-Chapter-04-Carbon-and-Its-Compounds.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 05</div>
+                <div>
+                  <h3>Life Processes</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/05-Life-Processes.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/05-Life-Processes.pdf" download="Class-10-Science-Chapter-05-Life-Processes.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 06</div>
+                <div>
+                  <h3>Control and Coordination</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/06-Control-and-Coordination.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/06-Control-and-Coordination.pdf" download="Class-10-Science-Chapter-06-Control-and-Coordination.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 07</div>
+                <div>
+                  <h3>How Do Organisms Reproduce?</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/07-How-Do-Organisms-Reproduce.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/07-How-Do-Organisms-Reproduce.pdf" download="Class-10-Science-Chapter-07-How-Do-Organisms-Reproduce.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 08</div>
+                <div>
+                  <h3>Heredity</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/08-Heredity.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/08-Heredity.pdf" download="Class-10-Science-Chapter-08-Heredity.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 09</div>
+                <div>
+                  <h3>Light - Reflection and Refraction</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/09-Light-Reflection-and-Refraction.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/09-Light-Reflection-and-Refraction.pdf" download="Class-10-Science-Chapter-09-Light-Reflection-and-Refraction.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 10</div>
+                <div>
+                  <h3>The Human Eye and the Colourful World</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/10-The-Human-Eye-and-the-Colourful-World.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/10-The-Human-Eye-and-the-Colourful-World.pdf" download="Class-10-Science-Chapter-10-The-Human-Eye-and-the-Colourful-World.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 11</div>
+                <div>
+                  <h3>Electricity</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/11-Electricity.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/11-Electricity.pdf" download="Class-10-Science-Chapter-11-Electricity.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 12</div>
+                <div>
+                  <h3>Magnetic Effects of Electric Current</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/12-Magnetic-Effects-of-Electric-Current.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/12-Magnetic-Effects-of-Electric-Current.pdf" download="Class-10-Science-Chapter-12-Magnetic-Effects-of-Electric-Current.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              <article class="resource-card chapter-card" data-class="class-10" data-subject="science">
+                <div class="chapter-number">CHAPTER 13</div>
+                <div>
+                  <h3>Our Environment</h3>
+                  <div class="resource-actions">
+                    <a class="btn light" href="notes/class-10-science/13-Our-Environment.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a>
+                    <a class="btn blue" href="notes/class-10-science/13-Our-Environment.pdf" download="Class-10-Science-Chapter-13-Our-Environment.pdf">Download PDF</a>
+                  </div>
+                </div>
+              </article>
+              </div>
             </div>
             <p class="resource-empty" id="resourceEmpty" hidden>No notes match those filters. Try another class, subject, or search.</p>
           </div>
@@ -1288,6 +1428,7 @@
       const resourceClass = document.getElementById('resourceClass');
       const resourceSubject = document.getElementById('resourceSubject');
       const resourceCards = [...document.querySelectorAll('.resource-card')];
+      const resourceGroups = [...document.querySelectorAll('.resource-group')];
       const resourceCount = document.getElementById('resourceCount');
       const resourceEmpty = document.getElementById('resourceEmpty');
 
@@ -1304,6 +1445,13 @@
           const isVisible = matchesQuery && matchesClass && matchesSubject;
           card.hidden = !isVisible;
           if (isVisible) visibleCount += 1;
+        });
+
+        resourceGroups.forEach((group) => {
+          const matchesClass = selectedClass === 'all' || group.dataset.class === selectedClass;
+          const matchesSubject = selectedSubject === 'all' || group.dataset.subject === selectedSubject;
+          const hasVisibleCards = [...group.querySelectorAll('.resource-card')].some((card) => !card.hidden);
+          group.hidden = !(matchesClass && matchesSubject && hasVisibleCards);
         });
 
         resourceCount.textContent = `Showing ${visibleCount} of ${resourceCards.length} resources`;
